@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="background:#F4F6FB; color:#1F2937; min-height:100vh;">
+
+<nav>
+  <a href="#">Admin Dashboard</a>
+  <a href="admin_profile.html">Profile</a>
+  <a href="login.html">Logout</a>
+</nav>
+
+<div class="admin-grid">
+
+  <!-- Admin Profile Card -->
+  <div class="card">
+    <h3>Admin Profile</h3>
+    <p><b>Name:</b> Admin User</p>
+    <p><b>Email:</b> admin@college.edu</p>
+    <p><b>Role:</b> System Administrator</p>
+  </div>
+
+  <!-- Feedback View -->
+  <div class="card">
+    <h3>Student Feedback</h3>
+    <button onclick="viewFeedback()">View Feedback</button>
+    <div id="feedbackData" style="margin-top:15px;"></div>
+  </div>
+
+</div>
+
+<script>
+  function viewFeedback() {
+    let fb = JSON.parse(localStorage.getItem("feedback"));
+    const feedbackDiv = document.getElementById("feedbackData");
+    if (fb) {
+      feedbackDiv.innerHTML = `
+        <p><b>Course:</b> ${fb.course}</p>
+        <p><b>Faculty:</b> ${fb.faculty}</p>
+        <p><b>Rating:</b> ${fb.rating}</p>
+      `;
+    } else {
+      feedbackDiv.innerHTML = "No feedback available.";
+    }
+  }
+</script>
+
+</body>
+</html>

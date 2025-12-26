@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="card center-box">
+    <h2 style="text-align:center;">Student Feedback Login</h2>
+
+    <select id="role">
+      <option value="student">Student</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <input type="text" placeholder="Username" id="username" autocomplete="off">
+    <input type="password" placeholder="Password" id="password" autocomplete="off">
+
+    <button onclick="login()">Login</button>
+  </div>
+
+<script>
+  function login() {
+    const role = document.getElementById("role").value;
+    // In real app, validate username/password here
+    if(role === "student"){
+      location.href = "student_dashboard.html";
+    } else {
+      location.href = "admin_dashboard.html";
+    }
+  }
+</script>
+</body>
+</html>
